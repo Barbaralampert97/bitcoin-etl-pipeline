@@ -21,13 +21,17 @@ def transformar(dados_json):
     }
     return dados_tratados
 
+def load(dados_tratados):
+    db = TinyDB('db.json')
+    db.insert(dados_tratados)
+    print("Dados salvos com sucesso!")
+
 
 if __name__ == "__main__":
     dados_json = extrair()
     dados_tratados = transformar(dados_json)
-    print(dados_tratados)
+    load(dados_tratados)
 
-#def :
-#db = TinyDB('db.json')
+
 
     
