@@ -1,7 +1,7 @@
 import requests
 from tinydb import TinyDB, Query
 from datetime import datetime
-
+import time
 
 def extrair():
     url = 'https://api.coinbase.com/v2/prices/spot'
@@ -30,9 +30,11 @@ def load(dados_tratados):
 
 
 if __name__ == "__main__":
-    dados_json = extrair()
-    dados_tratados = transformar(dados_json)
-    load(dados_tratados)
+    while True:
+        dados_json = extrair()
+        dados_tratados = transformar(dados_json)
+        load(dados_tratados)
+        time.sleep(10)
     
 
 
