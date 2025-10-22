@@ -1,5 +1,6 @@
 import requests
 from tinydb import TinyDB, Query
+from datetime import datetime
 
 
 def extrair():
@@ -17,7 +18,8 @@ def transformar(dados_json):
     dados_tratados = {
         'valor': float(valor),
         'criptomoeda': criptomoeda,
-        'moeda': moeda
+        'moeda': moeda,
+        'timestamp' : datetime.now().isoformat()
     }
     return dados_tratados
 
@@ -31,6 +33,7 @@ if __name__ == "__main__":
     dados_json = extrair()
     dados_tratados = transformar(dados_json)
     load(dados_tratados)
+    
 
 
 
