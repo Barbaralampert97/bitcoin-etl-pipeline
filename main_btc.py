@@ -1,6 +1,5 @@
 import os
 import requests
-from tinydb import TinyDB, Query
 from datetime import datetime
 import time
 from sqlalchemy import create_engine, Column, String, Float, Integer, DateTime
