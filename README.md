@@ -1,31 +1,94 @@
 # BTC ETL Pipeline
 
-Pipeline ETL em Python para Bitcoin: extração via API, transformação de dados, cálculo de KPIs e visualização com Streamlit.
-
----
+Pipeline ETL em Python para monitoramento do Bitcoin em tempo real com dashboard Streamlit e análise via Agno AI.
 
 ## 🚀 Descrição
 
-Este projeto é um pipeline completo de **ETL (Extract, Transform, Load)** utilizando dados de Bitcoin. A ideia é construir um fluxo de dados real do zero, incluindo:
+Este projeto implementa um pipeline ETL (Extract, Transform, Load) completo para dados do Bitcoin, oferecendo:
 
-- **Extração de dados** via API de Bitcoin  
-- **Transformação e limpeza** dos dados  
-- **Cálculo de KPIs** relevantes do mercado de criptomoedas  
-- **Visualização interativa** com Streamlit  
+- **Extração de dados em tempo real** via API Coinbase
+- **Transformação e armazenamento** em PostgreSQL
+- **Dashboard interativo** com Streamlit
+- **Análises automatizadas** com Agno Agent AI
 
-Além disso, o projeto utiliza **SQL** para armazenamento e consultas, e integra o **Agno Agente AI** para análises automatizadas.
 
----
 
-## 🛠 Tecnologias
 
-- Python  
-- Pandas / NumPy  
-- SQL (SQLite ou outro banco de dados à sua escolha)  
-- Streamlit  
-- Requests / API para dados de Bitcoin  
-- Agno Agente AI  
+## 📊 Funcionalidades
 
----
+### ETL Pipeline (`main_btc.py`)
+- Extração contínua de preços do Bitcoin via API Coinbase a cada 15 segundos
+- Transformação dos dados JSON em registros estruturados
+- Armazenamento automático em banco PostgreSQL
+
+### Dashboard (`dashboard/bitcoin.py`) 
+- Visualização em tempo real dos preços
+- Gráfico de evolução temporal
+- Métricas principais (preço atual, máximo, mínimo)
+- Tabela com histórico de dados
+
+### Análise AI (`agents/main.py`)
+- Integração com Agno Agent AI
+- Queries SQL automatizadas
+- Análises de tendências e insights
+
+## 🛠️ Tecnologias Utilizadas
+
+- **Python** - Linguagem principal
+- **PostgreSQL** - Banco de dados
+- **SQLAlchemy** - ORM para banco de dados
+- **Streamlit** - Dashboard interativo
+- **Pandas** - Manipulação de dados
+- **Requests** - Consumo de API
+- **Agno AI** - Análises automatizadas
+- **python-dotenv** - Gerenciamento de variáveis de ambiente
+
+## 💻 Estrutura do Projeto
+
+```
+bitcoin-etl-pipeline/
+├── main_btc.py           # Pipeline ETL principal
+├── dashboard/            
+│   └── bitcoin.py        # Dashboard Streamlit
+├── agents/
+│   └── main.py           # Integração Agno AI
+├── .env                  # Variáveis de ambiente
+└── README.md
+```
+
+## 🚀 Como Executar
+
+1. Clone o repositório
+2. Instale as dependências:
+```bash
+pip install -r requirements.txt
+```
+
+3. Configure as variáveis de ambiente no arquivo `.env`:
+```
+DATABASE_KEY=sua_url_postgres
+```
+
+4. Execute o pipeline ETL:
+```bash
+python main_btc.py
+```
+
+5. Inicie o dashboard:
+```bash
+streamlit run dashboard/bitcoin.py
+```
+
+## 🤖 Modelo de Dados
+
+```python
+class BitcoinDados:
+    id: Integer
+    valor: Float
+    criptomoeda: String
+    moeda: String
+    timestamp: DateTime
+```
+
 
 
